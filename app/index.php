@@ -95,7 +95,7 @@ switch (true) {
                                     const container = document.getElementById("jsoneditor")
                                     const options = {}
                                     const editor = new JSONEditor(container, options)
-                                    editor.set({$t})
+                                    editor.set({$t_escaped})
                                     tg.MainButton.show().setText('{$bot->i18n('save')}').onClick(function (e) {
                                         var self = this;
                                         $.ajax({
@@ -125,6 +125,7 @@ switch (true) {
                         </body>
                         </html>
                         HTML;
+                        $t_escaped = htmlentities($t, ENT_QUOTES);
                     exit;
                 }
 
