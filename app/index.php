@@ -66,7 +66,13 @@ switch (true) {
                 if (!empty($_GET['te'])) {
                     $t = $bot->getPacConf()["{$_GET['ty']}templates"][$_GET['te']];
                 } else {
-                    $t = json_decode(file_get_contents("/config/{$_GET['ty']}.json"), true);
+                    $configPath = "/config/{$_GET['ty']}.json";
+                    $baseReal = realpath('/config');
+                    $targetReal = realpath($configPath);
+                    if ($baseReal === false || $targetReal === false || ($targetReal !== $baseReal && mb_strpos($targetReal, $baseReal . DIRECTORY_SEPARATOR) !== 0)) {
+                        throw new \Exception('Invalid file path');
+                    }
+                    $t = json_decode(file_get_contents($targetReal), true);
                 }
                 if ($t) {
                     header('Content-Type: text/html');
@@ -132,8 +138,14 @@ switch (true) {
                 }
 
             default:
-                if (file_exists($file = __DIR__ . "/zapretlists/$type")) {
-                    $pac = file_get_contents($file);
+                $file = __DIR__ . "/zapretlists/$type";
+                $baseReal = realpath(__DIR__ . '/zapretlists');
+                $targetReal = realpath($file);
+                if ($baseReal === false || $targetReal === false || ($targetReal !== $baseReal && mb_strpos($targetReal, $baseReal . DIRECTORY_SEPARATOR) !== 0)) {
+                    break;
+                }
+                if (file_exists($targetReal)) {
+                    $pac = file_get_contents($targetReal);
                     header('Content-Type: text/plain');
                     echo str_replace([
                         '~address~',
