@@ -48,7 +48,8 @@ switch (true) {
 
     // subs & pac
     case preg_match('~^' . preg_quote("/pac$hash") . '~', $_SERVER['REQUEST_URI']):
-        if (!empty($t = unserialize(base64_decode(explode('/', $_SERVER['REQUEST_URI'])[2])))) { // fix sing-box import
+        $t = json_decode((string) base64_decode(explode('/', $_SERVER['REQUEST_URI'])[2] ?? ''), true);
+        if (is_array($t) && !empty($t)) { // fix sing-box import
             $_GET = array_merge($_GET, $t);
         }
         $type    = $_GET['t'] ?? 'pac';
@@ -72,6 +73,7 @@ switch (true) {
                     $t = json_encode($t, JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES);
                     $name = $_GET['te'] ?: 'origin';
                     $type = $_GET['ty'];
+                    $hash_escaped = htmlentities($hash, ENT_QUOTES);
                     echo <<<HTML
                         <!DOCTYPE HTML>
                         <html lang="en" style="height:100%">
@@ -80,9 +82,9 @@ switch (true) {
                             <meta charset="utf-8">
                             <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-                            <link href="/webapp$hash/jsoneditor.min.css" rel="stylesheet" type="text/css">
-                            <script src="/webapp$hash/jsoneditor.min.js"></script>
-                            <script src="/webapp$hash/jquery-3.7.1.min.js"></script>
+                            <link href="/webapp{$hash_escaped}/jsoneditor.min.css" rel="stylesheet" type="text/css">
+                            <script src="/webapp{$hash_escaped}/jsoneditor.min.js"></script>
+                            <script src="/webapp{$hash_escaped}/jquery-3.7.1.min.js"></script>
                             <script src="https://telegram.org/js/telegram-web-app.js"></script>
                         </head>
                         <body style="height:100%">
@@ -99,7 +101,7 @@ switch (true) {
                                     tg.MainButton.show().setText('{$bot->i18n('save')}').onClick(function (e) {
                                         var self = this;
                                         $.ajax({
-                                            url: '/webapp$hash/save?' + tg.initData,
+                                            url: '/webapp{$hash_escaped}/save?' + tg.initData,
                                             method: 'POST',
                                             data: {
                                                 name: '$name',

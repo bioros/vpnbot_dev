@@ -9357,12 +9357,12 @@ DNS-over-HTTPS with IP:
         // параметр fp не ставим, клиент применит свой дефолт/значение из конфига
         $fp      = $this->fingerprint('v2ray', $pac);
         $fpParam = $fp !== '' ? "&fp=$fp" : '';
-        $si     = "$scheme://{$domain}/pac$hash/" . base64_encode(serialize([
+        $si     = "$scheme://{$domain}/pac$hash/" . base64_encode(json_encode([
             'h' => $hash,
             't' => 'si',
             's' => $c['inbounds'][0]['settings']['clients'][$i]['id'],
         ]));
-        $v2     = "$scheme://{$domain}/pac$hash/" . base64_encode(serialize([
+        $v2     = "$scheme://{$domain}/pac$hash/" . base64_encode(json_encode([
             'h' => $hash,
             't' => 's',
             's' => $c['inbounds'][0]['settings']['clients'][$i]['id'],
@@ -11308,17 +11308,17 @@ DNS-over-HTTPS with IP:
         $text[] = "<a href='$scheme://{$domain}/pac$hash?t=cl&r=c&s={$c['id']}#{$c['email']}'>import://mihomo</a>";
         $text[] = "<a href='$scheme://{$domain}/pac$hash?t=cl&r=rh&s={$c['id']}#{$c['email']}'>import://rabbit-hole</a>";
 
-        $si = "$scheme://{$domain}/pac$hash/" . base64_encode(serialize([
+        $si = "$scheme://{$domain}/pac$hash/" . base64_encode(json_encode([
             'h' => $hash,
             't' => 'si',
             's' => $c['id'],
         ]));
-        $xr = "$scheme://{$domain}/pac$hash/" . base64_encode(serialize([
+        $xr = "$scheme://{$domain}/pac$hash/" . base64_encode(json_encode([
             'h' => $hash,
             't' => 's',
             's' => $c['id'],
         ]));
-        $cl = "$scheme://{$domain}/pac$hash/" . base64_encode(serialize([
+        $cl = "$scheme://{$domain}/pac$hash/" . base64_encode(json_encode([
             'h' => $hash,
             't' => 'cl',
             's' => $c['id'],
@@ -11674,17 +11674,17 @@ DNS-over-HTTPS with IP:
         $suburl   = "<a href='$scheme://{$domain}/pac$hash/sub?id={$uid}'>subscription</a>";
         $download = $this->getBytes($st['users'][$k]['global']['download'] + $st['users'][$k]['session']['download']);
         $upload   = $this->getBytes($st['users'][$k]['global']['upload'] + $st['users'][$k]['session']['upload']);
-        $singbox  = "$scheme://{$domain}/pac$hash/" . base64_encode(serialize([
+        $singbox  = "$scheme://{$domain}/pac$hash/" . base64_encode(json_encode([
             'h' => $hash,
             't' => 'si',
             's' => $uid,
         ]));
-        $xray = "$scheme://{$domain}/pac$hash/" . base64_encode(serialize([
+        $xray = "$scheme://{$domain}/pac$hash/" . base64_encode(json_encode([
             'h' => $hash,
             't' => 's',
             's' => $uid,
         ]));
-        $clash = "$scheme://{$domain}/pac$hash/" . base64_encode(serialize([
+        $clash = "$scheme://{$domain}/pac$hash/" . base64_encode(json_encode([
             'h' => $hash,
             't' => 'cl',
             's' => $uid,
@@ -13142,17 +13142,17 @@ DNS-over-HTTPS with IP:
         }
 
         if (!empty($_GET['r'])) {
-            $si = "$scheme://{$domain}/pac$hash/" . base64_encode(serialize([
+            $si = "$scheme://{$domain}/pac$hash/" . base64_encode(json_encode([
                 'h' => $hash,
                 't' => 'si',
                 's' => $uid,
             ]));
-            $v2 = "$scheme://{$domain}/pac$hash/" . base64_encode(serialize([
+            $v2 = "$scheme://{$domain}/pac$hash/" . base64_encode(json_encode([
                 'h' => $hash,
                 't' => 's',
                 's' => $uid,
             ]));
-            $cl = "$scheme://{$domain}/pac$hash/" . base64_encode(serialize([
+            $cl = "$scheme://{$domain}/pac$hash/" . base64_encode(json_encode([
                 'h' => $hash,
                 't' => 'cl',
                 's' => $uid,
@@ -13843,7 +13843,7 @@ DNS-over-HTTPS with IP:
                     }
                     $c['rule-providers'][$v['name']] = [
                         'type'     => 'http',
-                        'url'      => "$scheme://{$domain}/pac$hash/" . base64_encode(serialize([
+                        'url'      => "$scheme://{$domain}/pac$hash/" . base64_encode(json_encode([
                             'h' => $hash,
                             't' => 'cl',
                             's' => $uid,
@@ -13975,7 +13975,7 @@ DNS-over-HTTPS with IP:
                     }
                     $ruleset[] = [
                         "tag"             => $r['name'],
-                        "url"             => "$scheme://{$domain}/pac$hash/" . base64_encode(serialize([
+                        "url"             => "$scheme://{$domain}/pac$hash/" . base64_encode(json_encode([
                             'h' => $hash,
                             't' => 'si',
                             's' => $uid,
