@@ -8,4 +8,4 @@ curl_setopt_array($ch, [
     CURLOPT_RETURNTRANSFER => true,
 ]);
 $res = curl_exec($ch);
-die(var_dump($res));
+die();
